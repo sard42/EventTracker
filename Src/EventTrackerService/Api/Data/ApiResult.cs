@@ -7,13 +7,25 @@ namespace EventTrackerService.Api.Data;
 /// </summary>
 public class ApiBaseResult
 {
+    /// <summary>
+    /// Возвращает или задает временную метку ответа.
+    /// </summary>
     public DateTime TimeStamp { get; set; } = DateTime.UtcNow;
 
+    /// <summary>
+    /// Возвращает или задает HTTP статус-код.
+    /// </summary>
     public required HttpStatusCode StatusCode { get; set; }
 
+    /// <summary>
+    /// Возвращает или задает сведения об ошибках.
+    /// </summary>
     public IList<string>? Errors { get; set; }
 
-    public bool Sucess => Errors?.Count == 0;
+    /// <summary>
+    /// Возвращает признак успешности выполнения запроса.
+    /// </summary>
+    public bool Sucess => (Errors?.Count ?? 0) == 0;
 }
 
 /// <summary>
@@ -29,5 +41,8 @@ public class ApiResult : ApiBaseResult
 /// <typeparam name="T">Возвращаемые данные.</typeparam>
 public class ApiResult<T> : ApiBaseResult
 {
+    /// <summary>
+    /// Возвращает данные ответа.
+    /// </summary>
     public required T Data { get; set; }
 }

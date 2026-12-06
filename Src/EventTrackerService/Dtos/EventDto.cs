@@ -27,17 +27,22 @@ public class EventDto : IValidatableObject
     /// Возвращает или задает время начала.
     /// </summary>
     [Required(ErrorMessage = "Время начала обязательно для заполнения.")]
-    public DateTime StartAt { get; set; }
+    public DateTime? StartAt { get; set; }
 
     /// <summary>
     /// Возвращает или задает время окончания.
     /// </summary>
     [Required(ErrorMessage = "Время окончания обязательно для заполнения.")]
-    public DateTime EndAt { get; set; }
+    public DateTime? EndAt { get; set; }
 
 
     #region IValidatableObject
 
+    /// <summary>
+    /// Выполняет самовалидацию модели.
+    /// </summary>
+    /// <param name="validationContext">Контекст валидации.</param>
+    /// <returns>Перечисление ошибок валидации.</returns>
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (EndAt <= StartAt)

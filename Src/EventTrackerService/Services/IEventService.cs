@@ -18,7 +18,7 @@ public interface IEventService
     /// Возвращает список сведений о всех мероприятиях.
     /// </summary>
     /// <returns>Список всех мероприятий.</returns>
-    public IReadOnlyCollection<Event> GetEventList();
+    public IReadOnlyCollection<Event> GetEvents();
 
     /// <summary>
     /// Возвращает сведения о мероприятии.
