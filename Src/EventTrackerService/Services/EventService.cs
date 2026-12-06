@@ -12,9 +12,10 @@ public class EventService : IEventService
 
     public Guid CreateEvent(Event @event)
     {
-        var eventId = @event.Id = Guid.NewGuid();
+        var eventId = Guid.NewGuid();
+        @event.Id = eventId;
 
-        EventById[eventId] = @event;
+        EventById[@event.Id] = @event;
 
         return eventId;
     }
@@ -39,9 +40,9 @@ public class EventService : IEventService
         targetEvent.EndAt = @event.EndAt;
     }
 
-    public void DeleteEvent(Guid id)
+    public bool DeleteEvent(Guid id)
     {
-        EventById.Remove(id);
+        return EventById.Remove(id);
     }
 
     #endregion

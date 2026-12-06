@@ -38,5 +38,5 @@ public interface IEventService
     /// Удаляет мероприятие.
     /// </summary>
     /// <param name="id">Идентификатор мероприятия.</param>
-    public void DeleteEvent(Guid id);
+    public bool DeleteEvent(Guid id);
 }
