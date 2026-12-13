@@ -5,13 +5,8 @@ namespace EventTrackerService.Dtos;
 /// <summary>
 /// Модель запроса для мероприятия.
 /// </summary>
-public class EventDto : IValidatableObject
+public class EventRequestDto : IValidatableObject
 {
-    /// <summary>
-    /// Возвращает или задает идентификатор.
-    /// </summary>
-    public Guid? Id { get; set; }
-
     /// <summary>
     /// Возвращает или задает заголовок.
     /// </summary>

@@ -1,10 +1,12 @@
 ﻿using Asp.Versioning;
-using EventTrackerService.Api.Data;
-using EventTrackerService.Services;
+using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi;
-using System.Net;
-using System.Reflection;
+
+using EventTrackerService.Api.Data;
+using EventTrackerService.Repositories;
+using EventTrackerService.Services;
+
 
 namespace EventTrackerService.Infrastructure;
 
@@ -20,7 +22,19 @@ public static class ServiceCollectionExtensions
     /// <returns>Коллекция дескрипторов.</returns>
     public static IServiceCollection AddDocServices(this IServiceCollection services)
     {
-        services.AddOpenApi();
+        services.AddApiVersioning(options =>
+        {
+            options.ApiVersionReader = new HeaderApiVersionReader("X-API-Version");
+            options.ReportApiVersions = true;
+        })
+        .AddApiExplorer(options =>
+        {
+            options.GroupNameFormat = "'v'VVV";
+            options.SubstituteApiVersionInUrl = true;
+        })
+        .AddMvc();
+
+        services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(options =>
         {
             var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
@@ -28,17 +42,6 @@ public static class ServiceCollectionExtensions
             options.IncludeXmlComments(xmlPath);
 
             options.SwaggerDoc("v1", new OpenApiInfo { Title = "EventTracker V1", Version = "v1" });
-        });
-
-        services.AddApiVersioning(options =>
-        {
-            options.AssumeDefaultVersionWhenUnspecified = true;
-            options.ReportApiVersions = true;
-        })
-        .AddApiExplorer(options =>
-        {
-            options.GroupNameFormat = "'v'VVV";
-            options.SubstituteApiVersionInUrl = true;
         });
 
         return services;
@@ -60,7 +63,6 @@ public static class ServiceCollectionExtensions
                     .SelectMany(kv => kv.Value!.Errors.Select(e => e.ErrorMessage));
                 var result = new ApiResult
                 {
-                    StatusCode = HttpStatusCode.BadRequest,
                     Errors = [.. errors]
                 };
                 return new BadRequestObjectResult(result);
@@ -77,6 +79,7 @@ public static class ServiceCollectionExtensions
     /// <returns>Коллекция дескрипторов.</returns>
     public static IServiceCollection AddAppServices(this IServiceCollection services)
     {
+        services.AddSingleton<IEventRepository, InMemoryEventRepository>();
         services.AddScoped<IEventService, EventService>();
 
         return services;

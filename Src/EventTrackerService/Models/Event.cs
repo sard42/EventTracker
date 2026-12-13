@@ -1,15 +1,12 @@
-﻿namespace EventTrackerService.Models;
+﻿using EventTrackerService.Repositories.Data;
+
+namespace EventTrackerService.Models;
 
 /// <summary>
 /// Мероприятие.
 /// </summary>
-public class Event
+public class Event : EntityBase
 {
-    /// <summary>
-    /// Возвращает или задает идентификатор.
-    /// </summary>
-    public required Guid Id { get; set; }
-
     /// <summary>
     /// Возвращает или задает заголовок.
     /// </summary>

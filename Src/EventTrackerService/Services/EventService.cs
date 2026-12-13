@@ -1,16 +1,13 @@
 ﻿using EventTrackerService.Models;
+using EventTrackerService.Repositories;
 
 namespace EventTrackerService.Services;
 
 /// <summary>
 /// Сервис мероприятий.
 /// </summary>
-public class EventService : IEventService
+public class EventService(IEventRepository eventRepository) : IEventService
 {
-    private static IDictionary<Guid, Event> EventById => _eventById;
-    private static readonly Dictionary<Guid, Event> _eventById = [];
-
-
     #region IEventService
 
     /// <summary>
@@ -20,29 +17,26 @@ public class EventService : IEventService
     /// <returns>Идентификатор мероприятия.</returns>
     public Guid CreateEvent(Event @event)
     {
-        var eventId = Guid.NewGuid();
-        @event.Id = eventId;
+        var id = Guid.NewGuid();
+        @event.Id = id;
 
-        EventById[@event.Id] = @event;
+        eventRepository.Insert(@event);
 
-        return eventId;
+        return id;
     }
 
     /// <summary>
     /// Возвращает список сведений о всех мероприятиях.
     /// </summary>
     /// <returns>Список всех мероприятий.</returns>
-    public IReadOnlyCollection<Event> GetEvents() => [.. EventById.Values];
+    public IReadOnlyCollection<Event> GetEvents() => eventRepository.GetItems();
 
     /// <summary>
     /// Возвращает сведения о мероприятии.
     /// </summary>
     /// <param name="id">Идентификатор мероприятия.</param>
     /// <returns>Сведения о мероприятии или <code>null</code> когда мероприятие не найдено.</returns>
-    public Event? GetEvent(Guid id)
-    {
-        return EventById.TryGetValue(id, out var targetEvent) ? targetEvent : null;
-    }
+    public Event? GetEvent(Guid id) => eventRepository.GetItem(id);
 
     /// <summary>
     /// Обновляет сведения о мероприятии.
@@ -51,25 +45,17 @@ public class EventService : IEventService
     /// <exception cref="InvalidOperationException">Если мероприятие не найдено.</exception>
     public void UpdateEvent(Event @event)
     {
-        if (!EventById.TryGetValue(@event.Id, out var targetEvent))
+        if (!eventRepository.Update(@event))
         {
             throw new InvalidOperationException("Мероприятие не найдено.");
         }
-
-        targetEvent.Title = @event.Title;
-        targetEvent.Description = @event.Description;
-        targetEvent.StartAt = @event.StartAt;
-        targetEvent.EndAt = @event.EndAt;
     }
 
     /// <summary>
     /// Удаляет мероприятие.
     /// </summary>
     /// <param name="id">Идентификатор мероприятия.</param>
-    public bool DeleteEvent(Guid id)
-    {
-        return EventById.Remove(id);
-    }
+    public bool DeleteEvent(Guid id) => eventRepository.Remove(id);
 
     #endregion
 }

@@ -1,6 +1,4 @@
-﻿using System.Net;
-
-namespace EventTrackerService.Api.Data;
+﻿namespace EventTrackerService.Api.Data;
 
 /// <summary>
 /// Базовый класс структурированного ответа.
@@ -13,11 +11,6 @@ public class ApiBaseResult
     public DateTime TimeStamp { get; set; } = DateTime.UtcNow;
 
     /// <summary>
-    /// Возвращает или задает HTTP статус-код.
-    /// </summary>
-    public required HttpStatusCode StatusCode { get; set; }
-
-    /// <summary>
     /// Возвращает или задает сведения об ошибках.
     /// </summary>
     public IList<string>? Errors { get; set; }
@@ -25,7 +18,7 @@ public class ApiBaseResult
     /// <summary>
     /// Возвращает признак успешности выполнения запроса.
     /// </summary>
-    public bool Sucess => (Errors?.Count ?? 0) == 0;
+    public bool Success => (Errors?.Count ?? 0) == 0;
 }
 
 /// <summary>

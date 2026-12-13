@@ -17,7 +17,6 @@ public static class WebApplicationExtensions
             return app;
         }
 
-        app.MapOpenApi();
         app.UseSwagger();
         app.UseSwaggerUI(options =>
         {
@@ -34,7 +33,11 @@ public static class WebApplicationExtensions
     /// <returns>Экземпляр класса <code>WebApplication</code>.</returns>
     public static WebApplication UsePipeline(this WebApplication app)
     {
-        app.UseHttpsRedirection();
+        if (app.Environment.IsProduction())
+        {
+            app.UseHttpsRedirection();
+        }
+
         app.MapControllers();
 
         return app;

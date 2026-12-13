@@ -1,6 +1,63 @@
 @EventTrackerService_HostAddress = http://localhost:5047
 
-GET {{EventTrackerService_HostAddress}}/openapi/v1.json
+# @name getAllEvents
+GET {{EventTrackerService_HostAddress}}/events
 Accept: application/json
+X-API-Version: 1.0
 
 ###
+
+# @name createEvent
+POST {{EventTrackerService_HostAddress}}/events
+Content-Type: application/json
+Accept: application/json
+X-API-Version: 1.0
+
+{
+  "title": "title-1",
+  "description": "description-1",
+  "startAt": "2026-12-13T10:00:00.000Z",
+  "endAt": "2026-12-14T10:00:00.000Z"
+}
+
+###
+
+# @name getCretedEvent
+GET {{EventTrackerService_HostAddress}}/events/{{createEvent.response.body.$.data}}
+Accept: application/json
+X-API-Version: 1.0
+
+###
+
+# @name updateEvent
+PUT {{EventTrackerService_HostAddress}}/events/{{createEvent.response.body.$.data}}
+Content-Type: application/json
+Accept: application/json
+X-API-Version: 1.0
+
+{
+  "title": "title-2",
+  "description": "description-2",
+  "startAt": "2026-12-13T11:00:00.000Z",
+  "endAt": "2026-12-14T11:00:00.000Z"
+}
+
+###
+
+# @name getUpdatedEvent
+GET {{EventTrackerService_HostAddress}}/events/{{createEvent.response.body.$.data}}
+Accept: application/json
+X-API-Version: 1.0
+
+###
+
+# @name deleteCreatedEvent
+DELETE {{EventTrackerService_HostAddress}}/events/{{createEvent.response.body.$.data}}
+X-API-Version: 1.0
+
+###
+
+# @name checkAllEvents
+GET {{EventTrackerService_HostAddress}}/events
+Accept: application/json
+X-API-Version: 1.0
